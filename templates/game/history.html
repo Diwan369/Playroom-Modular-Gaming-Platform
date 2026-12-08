@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Your game history — Playroom{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">YOUR PLAYROOM</p>
+  <h1>Game history</h1>
+  <p class="muted">{{ total }} saved game{{ total|pluralize }} · {{ draws }} draw{{ draws|pluralize }}</p>
+</section>
+{% if games %}
+  <div class="history-list">
+    {% for game in games %}
+      <a class="history-row" href="{% url 'play' game.pk %}">
+        <span class="history-versus">{{ game.player1_name }} <b>vs</b> {{ game.player2_name }}</span>
+        <span class="history-info">
+          <span class="history-result">{{ game.result }}</span>
+          <span class="history-detail">{{ game.get_mode_display }} · {{ game.created_at|date:"d M Y, H:i" }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><p>No saved games yet.</p><a class="button button-primary" href="{% url 'index' %}">Start a game</a></div>
+{% endif %}
+{% endblock %}

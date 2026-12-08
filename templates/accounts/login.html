@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Log in — Playroom{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <p class="eyebrow">WELCOME BACK</p><h1>Good to see you.</h1>
+  <p class="muted">Log in to pick up where you left off.</p>
+  <form method="post" class="auth-card">
+    {% csrf_token %}{{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button button-primary" type="submit">Log in</button>
+  </form>
+  <p class="auth-note">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+</section>
+{% endblock %}

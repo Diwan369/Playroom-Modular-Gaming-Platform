@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}New Tic-Tac-Toe game — Playroom{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <a class="eyebrow-link" href="{% url 'games' %}">← All games</a>
+  <p class="eyebrow">TIC-TAC-TOE · GAME SETUP</p>
+  <h1>Make your move.</h1>
+  <p class="muted">Pick a mode, choose your marks, and get playing.</p>
+</section>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="setup-card">
+  {% csrf_token %}
+  <label class="field-label" for="mode">Game mode</label>
+  <select name="mode" id="mode" class="control">
+    {% for value, label in modes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+  </select>
+  <label class="field-label" id="levelBox" for="ai-level">AI difficulty</label>
+  <select name="ai_level" id="ai-level" class="control">
+    {% for value, label in levels %}<option value="{{ value }}" {% if value == 'hard' %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <div class="player-fields">
+    <fieldset class="player-field">
+      <legend>Player one</legend>
+      <label class="field-label" for="p1-name">Name</label>
+      <input class="control" id="p1-name" name="p1_name" maxlength="40" placeholder="Your name">
+      <label class="field-label" for="p1-symbol">Your mark</label>
+      <input class="control symbol-input" id="p1-symbol" name="p1_symbol" maxlength="2" value="X" list="syms" required>
+    </fieldset>
+    <fieldset class="player-field">
+      <legend id="player-two-title">Player two</legend>
+      <label class="field-label" id="p2-name-label" for="p2-name">Name</label>
+      <input class="control" id="p2-name" name="p2_name" maxlength="40" placeholder="Friend's name">
+      <label class="field-label" for="p2-symbol">Their mark</label>
+      <input class="control symbol-input" id="p2-symbol" name="p2_symbol" maxlength="2" value="O" list="syms" required>
+    </fieldset>
+  </div>
+  <datalist id="syms">{% for symbol in symbols %}<option value="{{ symbol }}">{% endfor %}</datalist>
+  <p class="form-hint">Use different marks. A random player starts each round.</p>
+  <button class="button button-primary" type="submit">Start playing <span aria-hidden="true">↗</span></button>
+</form>
+<script>
+  const modeSelect = document.getElementById('mode');
+  const secondName = document.getElementById('p2-name');
+  const secondLabel = document.getElementById('p2-name-label');
+  const secondTitle = document.getElementById('player-two-title');
+  const levelLabel = document.getElementById('levelBox');
+  const levelSelect = document.getElementById('ai-level');
+  function updateSetup() {
+    const againstAI = modeSelect.value === 'hva';
+    secondName.disabled = againstAI;
+    secondName.required = false;
+    secondName.placeholder = againstAI ? 'The computer' : "Friend's name";
+    secondLabel.hidden = againstAI;
+    secondName.hidden = againstAI;
+    secondTitle.textContent = againstAI ? 'Computer' : 'Player two';
+    levelLabel.hidden = !againstAI;
+    levelSelect.hidden = !againstAI;
+  }
+  modeSelect.addEventListener('change', updateSetup);
+  updateSetup();
+</script>
+{% endblock %}

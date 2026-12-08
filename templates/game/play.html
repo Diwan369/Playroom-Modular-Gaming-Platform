@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Playing {{ game.player1_name }} vs {{ game.player2_name }} — Playroom{% endblock %}
+{% block content %}
+<section class="game-shell" id="app" data-id="{{ game.pk }}" data-csrf="{{ csrf_token }}">
+  <div class="game-topline">
+    <a class="eyebrow-link" href="{% url 'games' %}">← Games library</a>
+    <span class="eyebrow">TIC-TAC-TOE</span>
+  </div>
+  <h1 class="game-title">Your next move.</h1>
+  <div class="scores" aria-label="Players">
+    <div class="player-card" id="p1"></div>
+    <div class="versus">VS</div>
+    <div class="player-card" id="p2"></div>
+  </div>
+  <p id="msg" class="game-message" aria-live="polite">Loading game…</p>
+  <div id="board" class="board" role="group" aria-label="Tic-Tac-Toe board">
+    {% for i in cells %}<button class="cell" data-i="{{ i }}" aria-label="Square {{ forloop.counter }}"></button>{% endfor %}
+  </div>
+  <div class="actions">
+    <form method="post" action="{% url 'rematch' game.pk %}">{% csrf_token %}
+      <button class="button button-primary" type="submit">Play again <span aria-hidden="true">↻</span></button>
+    </form>
+    <a class="button button-secondary" href="{% url 'index' %}">New game</a>
+  </div>
+</section>
+<script src="{% static 'js/game.js' %}?v=2" defer></script>
+{% endblock %}

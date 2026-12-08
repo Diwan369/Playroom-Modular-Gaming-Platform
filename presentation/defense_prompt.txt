@@ -1,0 +1,114 @@
+PROJECT DEFENSE AND PRESENTATION PROMPT
+
+Use this prompt with the project source and the screenshots in the sibling
+"screenshots" folder to prepare a clear, accurate final-project presentation.
+
+PROJECT
+
+Name: Playroom — Modular Gaming Platform
+Authors: Diwan Ghimire and Bibhushan Karki
+Technology: Python, Django 5.2, Django authentication, SQLite, HTML, CSS, and
+vanilla JavaScript.
+
+SYSTEM SUMMARY
+
+Playroom is a small browser-based gaming platform. One Django app named "game"
+owns shared platform pages and game data. Each game is kept in its own package
+inside game/games/. Tic-Tac-Toe is the only implemented game; the games library
+does not advertise unfinished games.
+
+The Tic-Tac-Toe game supports local Player vs Player and Player vs AI. The
+standalone engine in game/games/tictactoe/logic.py detects winning lines and
+draws and selects AI moves. Easy difficulty chooses a random legal move;
+medium sometimes chooses randomly and otherwise uses minimax; hard uses
+minimax. This is rule-based search, not machine learning, so the project does
+not require or claim to use training data.
+
+The accounts app uses Django's built-in user and authentication system. It
+provides registration, login, POST-based logout, a personal dashboard, profile
+editing, and password changes. Django's password validators enforce basic
+password quality. Signed-in games are associated with their owner and shown
+in that user's dashboard and history. Anonymous users can play, but their
+games are not attached to an account.
+
+The Game model stores player names and symbols, the 3x3 board, whose turn it
+is, the result, the creation time, and an optional account owner. The active
+database is SQLite in db.sqlite3; Django migrations create and update its
+schema.
+
+KEY DESIGN AND SECURITY POINTS
+
+- A single shared Django game app avoids a separate app for each game.
+- The Tic-Tac-Toe rules engine is independent of Django views and can be
+  tested and reused.
+- The server validates moves and controls turn changes; the browser is not
+  trusted to decide game results.
+- POST requests use Django CSRF protection.
+- Account game pages and history are restricted to the signed-in owner.
+- Django's built-in authentication, password hashing, and password validators
+  are used instead of custom authentication.
+- The responsive interface includes light/dark themes and accessible
+  show/hide password controls.
+
+Do not claim online multiplayer, matchmaking, leaderboards, WebSockets,
+machine-learning AI, or games other than Tic-Tac-Toe. Those are not
+implemented.
+
+PRESENTATION TASK
+
+Create an 8–10 slide presentation for a student project defense. Explain the
+problem and objective, requirements, architecture, data flow, account
+security, Tic-Tac-Toe engine and AI, interface, testing, limitations, and
+future work. Use simple language appropriate for a live oral defense. Include
+speaker notes and a short demonstration script. Do not invent implementation
+details, test results, deployment claims, or individual author contributions
+that are not present in the source.
+
+Suggested slide order:
+
+1. Title, project name, authors, and short overview.
+2. Problem statement and project objectives.
+3. Functional scope and explicit non-goals.
+4. Architecture: accounts, shared game app, and per-game package.
+5. Tic-Tac-Toe rules engine, turn flow, and minimax AI.
+6. Data model, SQLite persistence, and account-owned history.
+7. Security, validation, and testing approach.
+8. Main application screens, using the supplied screenshots.
+9. Limitations and practical future improvements.
+10. Conclusion and questions.
+
+SCREENSHOT GUIDE
+
+Use the images in screenshots/ as visual evidence:
+
+- The dashboard and history images use a temporary presentation account and
+  sample game; that account was removed from the project database after capture.
+- 01_homepage.png — platform landing page.
+- 02_games_library.png — the implemented game in the library.
+- 03_game_setup.png — the local Player vs Player setup.
+- 04_tic_tac_toe.png — an example game board and result.
+- 05_login.png — built-in account login page.
+- 06_dashboard.png — account summary and recent games.
+- 07_game_history.png — saved game history.
+- 08_registration.png — account creation and password requirements.
+- 09_ai_setup.png — Player vs AI mode and difficulty selection.
+
+DEFENSE QUESTIONS TO PREPARE
+
+Prepare concise, source-grounded answers to:
+
+1. Why use one shared game app instead of an app per game?
+2. How can another game be added without changing accounts?
+3. How does the pure game engine determine a winner?
+4. How does minimax choose a move, and why is this not machine learning?
+5. How does the server prevent invalid or out-of-turn moves?
+6. How are anonymous games different from signed-in games?
+7. How is one user's game history protected from other users?
+8. Which Django protections are used for registration, passwords, and POSTs?
+9. What do the tests verify, and what still needs more testing?
+10. Why is SQLite suitable for this project, and what changes at larger scale?
+11. What features are intentionally not implemented?
+12. What would be the next small, realistic improvement?
+
+When uncertain, inspect the source and state the limitation rather than
+guessing.
